@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecnologias - Guia Web</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/tecnologias.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+  <img src="assets/logo.svg" alt="Logo do Guia Web" class="logo">
+      <h1>Tecnologias Web</h1>
+      <nav>
+        <button id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+        <ul id="nav-links" class="hidden">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tecnologias.html">Tecnologias</a></li>
+          <li><a href="boas-praticas.html">Boas Práticas</a></li>
+          <li><a href="fluxo.html">Fluxo</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 7rem;">
+    <h2>Panorama de Tecnologias</h2>
+
+    <section id="filtros">
+      <label for="busca">Buscar:</label>
+      <input type="text" id="busca" placeholder="Digite para filtrar tecnologias...">
+
+      <div class="filtro-botoes" role="group" aria-label="Filtros por categoria">
+        <button class="filtro" data-categoria="todos" aria-pressed="true" aria-controls="grid">Todos</button>
+        <button class="filtro" data-categoria="frontend" aria-pressed="false">Front-end</button>
+        <button class="filtro" data-categoria="backend" aria-pressed="false">Back-end</button>
+        <button class="filtro" data-categoria="banco" aria-pressed="false">Banco de Dados</button>
+        <button class="filtro" data-categoria="devops" aria-pressed="false">DevOps</button>
+        <button class="filtro" data-categoria="testes" aria-pressed="false">Testes</button>
+      </div>
+    </section>
+
+    <section id="grid" class="cards tecnologias-grid">
+      <!-- Cards serão gerados via JS -->
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-conteudo">
+      <button id="fechar-modal" aria-label="Fechar modal">✖</button>
+      <h3 id="modal-titulo"></h3>
+      <p id="modal-resumo"></p>
+      <ul id="modal-quando-escolher"></ul>
+      <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer">Site oficial</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 - Desenvolvido por [Seu Nome]</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/tecnologias.js"></script>
+</body>
+</html>

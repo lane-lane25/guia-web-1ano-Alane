@@ -8,11 +8,10 @@
   const themeBtn = () => document.getElementById('theme-toggle');
 
   function applyTheme(theme){
-    if(theme === 'dark') root.classList.add('dark');
-    else root.classList.remove('dark');
-    root.setAttribute('data-theme', theme);
-    const btn = themeBtn();
-    if(btn) btn.setAttribute('aria-pressed', String(theme === 'dark'));
+  // Use data-theme as the single source of truth for CSS theming
+  root.setAttribute('data-theme', theme);
+  const btn = themeBtn();
+  if(btn) btn.setAttribute('aria-pressed', String(theme === 'dark'));
   }
 
   function readSavedTheme(){
@@ -43,9 +42,11 @@
     const n = nav();
     const btn = menuBtn();
     if(!n || !btn) return;
-    n.classList.toggle('open', open);
-    n.setAttribute('data-open', String(open));
-    btn.setAttribute('aria-expanded', String(open));
+  n.classList.toggle('open', open);
+  // keep a 'hidden' class for simple toggles (used on mobile)
+  n.classList.toggle('hidden', !open);
+  n.setAttribute('data-open', String(open));
+  btn.setAttribute('aria-expanded', String(open));
     if(open){
       const firstLink = n.querySelector('a');
       if(firstLink) firstLink.focus();
@@ -56,6 +57,16 @@
     const btn = menuBtn();
     const n = nav();
     if(!btn || !n) return;
+
+    // Ensure initial mobile state: hidden unless explicitly open
+    const initiallyOpen = n.classList.contains('open') || n.getAttribute('data-open') === 'true';
+    if(!initiallyOpen){
+      n.classList.add('hidden');
+      btn.setAttribute('aria-expanded','false');
+    } else {
+      n.classList.remove('hidden');
+      btn.setAttribute('aria-expanded','true');
+    }
 
     // Toggle on click
     btn.addEventListener('click', (e)=>{
@@ -85,9 +96,10 @@
     // Clean state on resize (desktop)
     window.addEventListener('resize', ()=>{
       if(window.innerWidth >= 700){
-        n.classList.remove('open');
-        n.removeAttribute('data-open');
-        btn.setAttribute('aria-expanded','false');
+  n.classList.remove('open');
+  n.removeAttribute('data-open');
+  n.classList.remove('hidden');
+  btn.setAttribute('aria-expanded','false');
       }
     });
   }
@@ -103,6 +115,7 @@
     initYear();
     const tbtn = themeBtn();
     if(tbtn) tbtn.addEventListener('click', toggleTheme);
+  // (compat listener removed) menu is handled by initMenu/openNav
   });
 
 })();
